@@ -1,5 +1,20 @@
-site_name: Proyecto Intermodular ASIR
+site_name: Comunidad de Vecinos Mirasol
+site_description: Proyecto Intermodular 2.º ASIR
+repo_url: https://github.com/Alejandro-code23/Proyecto-Intermodular-Asir
+
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.sections
+    - content.code.copy
 
 nav:
   - Inicio: index.md
-  - Introducción: 01_introduccion.md
+  - 1. Introducción: 01_introduccion.md
+  - 2. Marco tecnológico: 02_marco_tecnologico.md
+  - 3. Desarrollo: 03_desarrollo.md
+  - 4. Resultados: 04_resultados.md
+  - 5. Conclusiones: 05_conclusiones.md
+  - 6. Bibliografía: 06_bibliografia.md
+  - 7. Anexos: 07_anexos.md
