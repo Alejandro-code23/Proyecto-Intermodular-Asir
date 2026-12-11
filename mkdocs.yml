@@ -9,6 +9,15 @@ theme:
     - navigation.sections
     - content.code.copy
 
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
 nav:
   - Inicio: index.md
   - 1. Introducción: 01_introduccion.md
