@@ -27,3 +27,12 @@ nav:
   - 5. Conclusiones: 05_conclusiones.md
   - 6. Bibliografía: 06_bibliografia.md
   - 7. Anexos: 07_anexos.md
+
+  markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
