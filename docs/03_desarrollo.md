@@ -330,32 +330,30 @@ Cada integrante trabaja desde su puesto **Windows** con el repositorio clonado l
 
 Toda la planificación de la **Tarea 3** y de las primeras fases de implementación queda centralizada en el tablero colaborativo de Trello:
 
-- **Enlace al tablero:** [Tablero Trello - Grupo 4](https://trello.com/b/uejZMNeI/dns-tajo-informatica-grupo-4)
+- **Enlace al tablero:** [Comunidad de vecinos (Trello)](https://trello.com/b/Y8aJuS0o)
 
-### Hitos principales del proyecto
+### Hitos principales del proyecto (plazo de 3 meses: diciembre 2026 – marzo 2027)
 
 | Hito | Objetivo | Ventana prevista |
 | :--- | :--- | :--- |
-| **Hito 1 — Entrega Tarea 3** | Análisis funcional, requisitos, diseño técnico, modelo de datos, arquitectura, organización y Trello publicados en MkDocs. | **11/12/2026 – 14/12/2026** *(plazo máx. 3 días)* |
-| **Hito 2 — Infraestructura y BD** | Adaptación de contenedores en `mv1` (Nginx HTTPS), `mv2` (PHP/Python) y creación del esquema MySQL + backups en `mv3`. | **15/12/2026 – 19/12/2026** |
-| **Hito 3 — Autenticación y Multicomunidad** | Login/logout, roles (`vecino`, `presidente`, `administrador`), alta de viviendas y traspaso de presidencia. | **20/12/2026 – 27/12/2026** |
-| **Hito 4 — Módulos funcionales v1** | Tablón público/interno, reservas de zonas comunes, incidencias, reuniones, documentos PDF y contactos en HTML/CSS + PHP. | **28/12/2026 – 04/01/2027** |
-| **Hito 5 — Integración y pruebas** | Pruebas end-to-end por rol, verificación de seguridad en proxy inverso y cierre documental en MkDocs. | **05/01/2027 – 10/01/2027** |
+| **Hito 1 — Entrega Tarea 3** | Análisis funcional, requisitos, diseño técnico, modelo de datos, arquitectura, organización y Trello publicados en MkDocs. | **11/12/2026 – 20/12/2026** |
+| **Hito 2 — Base de datos, Backend y Frontend público** | Esquema MySQL + backups en `mv3`, stack PHP/Python en `mv2`, proxy inverso HTTPS en `mv1` y maquetación pública HTML/CSS operativa. | **21/12/2026 – 12/02/2027** |
+| **Hito 3 — Módulos completos, integración y entrega final** | Autenticación RBAC, multicomunidad, tablón, reservas, incidencias, reuniones, PDFs, pruebas integrales entre las 3 MVs y documentación final. | **13/02/2027 – 11/03/2027** |
 
 ### Actividades planificadas para el tablero Trello
 
 | ID | Tarea | Responsable | Prioridad | Fecha prevista | Dependencias | Criterio de terminado |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
 | **T3-01** | Configurar acceso colaborador en GitHub y estructura de MkDocs | Alejandro Alcover | Alta | 11/12/2026 | — | Colaborador añadido; `mkdocs.yml` y workflow `deploy.yml` activos en `main`. |
-| **T3-02** | Definir requisitos, perfiles, MVP y fuera de alcance (`01_introduccion.md`) | Alejandro Alcover / Alejandro Romero | Alta | 12/12/2026 | T3-01 | Apartados 1.5–1.7 publicados en MkDocs sin inconsistencias. |
-| **T3-03** | Documentar selección tecnológica, arquitectura 3 MVs y viabilidad (`02_marco_tecnologico.md`) | Alejandro Romero | Alta | 12/12/2026 | T3-02 | Diagrama Mermaid y tabla de red revisados y visibles en GitHub Pages. |
-| **T3-04** | Elaborar casos de uso, diagrama E-R y modelo relacional (`03_desarrollo.md`) | Alejandro Romero | Alta | 13/12/2026 | T3-02 | Las 11 tablas con PK/FK cubren todos los requisitos funcionales. |
-| **T3-05** | Documentar organización colaborativa, Trello e hitos y revisar entrega | Alejandro Alcover / Alejandro Romero | Alta | 14/12/2026 | T3-03, T3-04 | Tarjetas creadas en Trello, enlaces verificados y MkDocs actualizado. |
-| **DEV-01** | Preparar scripts SQL iniciales (`001_init_schema.sql`, `002_seed_mirasol.sql`) | Alejandro Romero | Alta | 16/12/2026 | T3-04 | Scripts ejecutados sin errores en MySQL 8.0 (`mv3`) con datos semilla. |
-| **DEV-02** | Configurar stack PHP/Python en `mv2` y conexión PDO a `mv3` | Alejandro Romero | Alta | 18/12/2026 | DEV-01 | Contenedor en `mv2` responde en `192.168.100.20` y consulta `appdb`. |
-| **DEV-03** | Configurar proxy inverso HTTPS en `mv1` y script Python de backup en `mv3` | Alejandro Romero | Media | 19/12/2026 | DEV-02 | Acceso HTTPS por `ens33` redirige a `mv2`; backup `.sql` generado en `mv3`. |
-| **DEV-04** | Crear maquetación base HTML5/CSS3 responsive y acceso público por comunidad | Alejandro Alcover | Alta | 22/12/2026 | T3-02 | Plantilla móvil/escritorio en `src/frontend/` mostrando anuncios públicos. |
-| **DEV-05** | Implementar autenticación (login/logout), roles y gestión multicomunidad | Alejandro Romero | Alta | 27/12/2026 | DEV-02, DEV-04 | Login seguro con hash, RBAC operativo y traspaso de presidente solo por admin. |
-| **DEV-06** | Implementar módulos de tablón, reuniones, contactos y documentos PDF | Alejandro Alcover | Media | 31/12/2026 | DEV-04, DEV-05 | Altas/consultas funcionales y descarga de PDF operativa por comunidad. |
-| **DEV-07** | Implementar reservas de zonas comunes y partes de incidencias | Alejandro Alcover | Media | 04/01/2027 | DEV-05 | Bloqueo de solapamientos en reservas y cambio de estado de incidencias. |
-| **DEV-08** | Pruebas integrales de sistema y seguridad entre las 3 MVs | Ambos | Alta | 10/01/2027 | DEV-03, DEV-06, DEV-07 | Checklist de pruebas por rol superado y documentación final publicada. |
+| **T3-02** | Definir requisitos, perfiles, MVP y fuera de alcance (`01_introduccion.md`) | Alejandro Alcover / Alejandro Romero | Alta | 14/12/2026 | T3-01 | Apartados 1.5–1.7 publicados en MkDocs sin inconsistencias. |
+| **T3-03** | Documentar selección tecnológica, arquitectura 3 MVs y viabilidad (`02_marco_tecnologico.md`) | Alejandro Romero | Alta | 16/12/2026 | T3-02 | Diagrama Mermaid y tabla de red revisados y visibles en GitHub Pages. |
+| **T3-04** | Elaborar casos de uso, diagrama E-R y modelo relacional (`03_desarrollo.md`) | Alejandro Romero | Alta | 18/12/2026 | T3-02 | Las 11 tablas con PK/FK cubren todos los requisitos funcionales. |
+| **T3-05** | Documentar organización colaborativa, Trello e hitos y revisar entrega | Alejandro Alcover / Alejandro Romero | Alta | 20/12/2026 | T3-03, T3-04 | Tarjetas creadas en Trello, enlaces verificados y MkDocs actualizado. |
+| **DEV-01** | Preparar scripts SQL iniciales (`001_init_schema.sql`, `002_seed_mirasol.sql`) | Alejandro Romero | Alta | 10/01/2027 | T3-04 | Scripts ejecutados sin errores en MySQL 8.0 (`mv3`) con datos semilla. |
+| **DEV-02** | Configurar stack PHP/Python en `mv2` y conexión PDO a `mv3` | Alejandro Romero | Alta | 25/01/2027 | DEV-01 | Contenedor en `mv2` responde en `192.168.100.20` y consulta `appdb`. |
+| **DEV-03** | Configurar proxy inverso HTTPS en `mv1` y script Python de backup en `mv3` | Alejandro Romero | Media | 05/02/2027 | DEV-02 | Acceso HTTPS por `ens33` redirige a `mv2`; backup `.sql` generado en `mv3`. |
+| **DEV-04** | Crear maquetación base HTML5/CSS3 responsive y acceso público por comunidad | Alejandro Alcover | Alta | 10/02/2027 | T3-02 | Plantilla móvil/escritorio en `src/frontend/` mostrando anuncios públicos. |
+| **DEV-05** | Implementar autenticación (login/logout), roles y gestión multicomunidad | Alejandro Romero | Alta | 22/02/2027 | DEV-02, DEV-04 | Login seguro con hash, RBAC operativo y traspaso de presidente solo por admin. |
+| **DEV-06** | Implementar módulos de tablón, reuniones, contactos y documentos PDF | Alejandro Alcover | Media | 01/03/2027 | DEV-04, DEV-05 | Altas/consultas funcionales y descarga de PDF operativa por comunidad. |
+| **DEV-07** | Implementar reservas de zonas comunes y partes de incidencias | Alejandro Alcover | Media | 06/03/2027 | DEV-05 | Bloqueo de solapamientos en reservas y cambio de estado de incidencias. |
+| **DEV-08** | Pruebas integrales de sistema y seguridad entre las 3 MVs | Ambos | Alta | 11/03/2027 | DEV-03, DEV-06, DEV-07 | Checklist de pruebas por rol superado y documentación final publicada. |
