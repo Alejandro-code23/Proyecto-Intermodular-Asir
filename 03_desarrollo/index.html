@@ -1,0 +1,1472 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Proyecto Intermodular 2.º ASIR">
+      
+      
+      
+      
+        <link rel="prev" href="../02_marco_tecnologico/">
+      
+      
+        <link rel="next" href="../04_resultados/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>3. Desarrollo - Comunidad de Vecinos Mirasol</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-desarrollo" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Comunidad de Vecinos Mirasol" class="md-header__button md-logo" aria-label="Comunidad de Vecinos Mirasol" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Comunidad de Vecinos Mirasol
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. Desarrollo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alejandro-code23/Proyecto-Intermodular-Asir" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Comunidad de Vecinos Mirasol" class="md-nav__button md-logo" aria-label="Comunidad de Vecinos Mirasol" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Comunidad de Vecinos Mirasol
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alejandro-code23/Proyecto-Intermodular-Asir" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_marco_tecnologico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Marco tecnológico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Desarrollo
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-modulos-principales-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Módulos principales del sistema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-diagrama-de-casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Diagrama de casos de uso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-modelo-entidad-relacion-e-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Modelo Entidad-Relación (E-R)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-modelo-relacional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Modelo relacional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-organizacion-del-desarrollo-colaborativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Organización del desarrollo colaborativo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5. Organización del desarrollo colaborativo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-del-repositorio-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura del repositorio GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trazabilidad-individual-y-flujo-en-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trazabilidad individual y flujo en GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reparto-de-responsabilidades-entre-integrantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reparto de responsabilidades entre integrantes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestion-compartida-de-cambios-en-la-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestión compartida de cambios en la base de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-de-entornos-individuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de entornos individuales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integracion-y-comprobacion-de-funcionalidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integración y comprobación de funcionalidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-planificacion-inicial-del-desarrollo-trello" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Planificación inicial del desarrollo (Trello)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.6. Planificación inicial del desarrollo (Trello)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hitos-principales-del-proyecto-plazo-de-3-meses-diciembre-2026-marzo-2027" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hitos principales del proyecto (plazo de 3 meses: diciembre 2026 – marzo 2027)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actividades-planificadas-para-el-tablero-trello" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actividades planificadas para el tablero Trello
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_resultados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_conclusiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Conclusiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Bibliografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_anexos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Anexos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-modulos-principales-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Módulos principales del sistema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-diagrama-de-casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Diagrama de casos de uso
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-modelo-entidad-relacion-e-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Modelo Entidad-Relación (E-R)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-modelo-relacional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Modelo relacional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-organizacion-del-desarrollo-colaborativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Organización del desarrollo colaborativo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5. Organización del desarrollo colaborativo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-del-repositorio-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura del repositorio GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trazabilidad-individual-y-flujo-en-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trazabilidad individual y flujo en GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reparto-de-responsabilidades-entre-integrantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reparto de responsabilidades entre integrantes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestion-compartida-de-cambios-en-la-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestión compartida de cambios en la base de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-de-entornos-individuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de entornos individuales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integracion-y-comprobacion-de-funcionalidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integración y comprobación de funcionalidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-planificacion-inicial-del-desarrollo-trello" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Planificación inicial del desarrollo (Trello)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.6. Planificación inicial del desarrollo (Trello)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hitos-principales-del-proyecto-plazo-de-3-meses-diciembre-2026-marzo-2027" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hitos principales del proyecto (plazo de 3 meses: diciembre 2026 – marzo 2027)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actividades-planificadas-para-el-tablero-trello" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actividades planificadas para el tablero Trello
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="3-desarrollo">3. Desarrollo</h1>
+<p>Este documento recoge el <strong>diseño funcional y modelo de datos</strong> (Punto 2), la <strong>organización del desarrollo colaborativo</strong> (Punto 4) y la <strong>planificación inicial en Trello</strong> (Punto 5) correspondientes a la fase de análisis y diseño técnico.</p>
+<hr />
+<h2 id="31-modulos-principales-del-sistema">3.1. Módulos principales del sistema</h2>
+<p>La plataforma se organiza en nueve módulos funcionales coherentes con los requisitos y perfiles definidos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Módulo</th>
+<th style="text-align: left;">Acceso</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Acceso público por comunidad</strong></td>
+<td style="text-align: left;">Externo (sin login) y autenticados</td>
+<td style="text-align: left;">Punto de entrada directo mediante enlace propio de cada comunidad (ej. <code>/comunidad/mirasol</code>) que muestra el tablón de anuncios públicos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Autenticación y sesión</strong></td>
+<td style="text-align: left;">Vecino, Presidente, Administrador</td>
+<td style="text-align: left;">Inicio de sesión (<code>login</code>), validación de contraseña cifrada, mantenimiento de sesión y cierre de sesión (<code>logout</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Tablón de anuncios</strong></td>
+<td style="text-align: left;">Externo (solo públicos) / Autenticados (todos)</td>
+<td style="text-align: left;">Publicación y consulta de avisos oficiales diferenciados en <code>público</code> e <code>interno</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Reservas de zonas comunes</strong></td>
+<td style="text-align: left;">Vecino, Presidente, Administrador</td>
+<td style="text-align: left;">Consulta de disponibilidad y reserva por franjas horarias de <strong>pista de pádel</strong>, <strong>piscina</strong> y <strong>sala social</strong>, bloqueando solapamientos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Partes de incidencias</strong></td>
+<td style="text-align: left;">Vecino, Presidente, Administrador</td>
+<td style="text-align: left;">Alta de incidencias en texto (título, descripción, ubicación) y seguimiento de estado (<code>abierta</code>, <code>en_proceso</code>, <code>resuelta</code>) con respuesta de gestión.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. Aviso de reuniones</strong></td>
+<td style="text-align: left;">Vecino, Presidente, Administrador</td>
+<td style="text-align: left;">Convocatorias de juntas con fecha, hora, lugar y orden del día.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7. Documentos clave</strong></td>
+<td style="text-align: left;">Vecino, Presidente, Administrador</td>
+<td style="text-align: left;">Repositorio en formato <strong>PDF</strong> clasificado en <code>acta</code>, <code>factura</code>, <code>presupuesto</code> y <code>normativa</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>8. Zona de contactos</strong></td>
+<td style="text-align: left;">Vecino, Presidente, Administrador</td>
+<td style="text-align: left;">Directorio con teléfonos, correos y horarios de presidencia, administración de fincas, mantenimiento y emergencias.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>9. Administración de vecinos y multicomunidad</strong></td>
+<td style="text-align: left;">Presidente (su comunidad) / Administrador (todas)</td>
+<td style="text-align: left;">Gestión de viviendas (<code>portal</code>, <code>piso_puerta</code>, <code>num_personas</code>), altas/bajas/edición de vecinos, traspaso del rol de <strong>Presidente</strong> (exclusivo del Administrador) y gestión de múltiples comunidades.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="32-diagrama-de-casos-de-uso">3.2. Diagrama de casos de uso</h2>
+<pre class="mermaid"><code>flowchart LR
+    EXT["Usuario Externo"]
+    VEC["Vecino / Propietario"]
+    PRE["Presidente"]
+    ADM["Administrador"]
+
+    UC1["Ver anuncios públicos por enlace de comunidad"]
+    UC2["Iniciar y cerrar sesión (Login / Logout)"]
+    UC3["Consultar anuncios internos, reuniones y contactos"]
+    UC4["Descargar documentos clave (PDF)"]
+    UC5["Reservar zonas comunes (Pádel, Piscina, Sala social)"]
+    UC6["Crear y consultar partes de incidencias (texto)"]
+    UC7["Publicar anuncios, reuniones y contactos"]
+    UC8["Subir y gestionar documentos PDF"]
+    UC9["Actualizar estado y respuesta de incidencias"]
+    UC10["Gestionar vecinos y viviendas (alta, baja, edición)"]
+    UC11["Gestionar múltiples comunidades"]
+    UC12["Asignar o traspasar rol de Presidente"]
+
+    EXT --&gt; UC1
+
+    VEC --&gt; UC1
+    VEC --&gt; UC2
+    VEC --&gt; UC3
+    VEC --&gt; UC4
+    VEC --&gt; UC5
+    VEC --&gt; UC6
+
+    PRE -.-&gt;|"Hereda permisos"| VEC
+    PRE --&gt; UC7
+    PRE --&gt; UC8
+    PRE --&gt; UC9
+    PRE --&gt; UC10
+
+    ADM -.-&gt;|"Hereda permisos por comunidad"| PRE
+    ADM --&gt; UC11
+    ADM --&gt; UC12</code></pre>
+<hr />
+<h2 id="33-modelo-entidad-relacion-e-r">3.3. Modelo Entidad-Relación (E-R)</h2>
+<p>El modelo de datos soporta múltiples comunidades gestionadas por administradores, viviendas identificadas por portal y piso/puerta, control de acceso por roles, reservas sin solapamiento por zona/fecha/franja y gestión integral de anuncios, reuniones, incidencias, documentos PDF y contactos.</p>
+<pre class="mermaid"><code>erDiagram
+    COMUNIDADES ||--o{ VIVIENDAS : "tiene"
+    COMUNIDADES ||--o{ ZONAS_COMUNES : "dispone_de"
+    COMUNIDADES ||--o{ ANUNCIOS : "publica"
+    COMUNIDADES ||--o{ REUNIONES : "convoca"
+    COMUNIDADES ||--o{ DOCUMENTOS : "almacena"
+    COMUNIDADES ||--o{ INCIDENCIAS : "registra"
+    COMUNIDADES ||--o{ CONTACTOS : "incluye"
+    COMUNIDADES ||--o{ ADMIN_COMUNIDADES : "gestionada_por"
+
+    VIVIENDAS ||--o{ USUARIOS : "residen"
+    VIVIENDAS ||--o{ RESERVAS : "realiza"
+
+    USUARIOS ||--o{ ADMIN_COMUNIDADES : "administra"
+    USUARIOS ||--o{ RESERVAS : "solicita"
+    USUARIOS ||--o{ INCIDENCIAS : "abre"
+    USUARIOS ||--o{ ANUNCIOS : "redacta"
+    USUARIOS ||--o{ REUNIONES : "crea"
+    USUARIOS ||--o{ DOCUMENTOS : "sube"
+
+    ZONAS_COMUNES ||--o{ RESERVAS : "se_reserva_en"
+
+    COMUNIDADES {
+        int id_comunidad PK
+        varchar nombre
+        varchar slug UK
+        varchar direccion
+        int num_portales
+        int num_viviendas
+        datetime fecha_alta
+    }
+
+    VIVIENDAS {
+        int id_vivienda PK
+        int id_comunidad FK
+        varchar portal
+        varchar piso_puerta
+        int num_personas
+    }
+
+    USUARIOS {
+        int id_usuario PK
+        int id_vivienda FK
+        varchar nombre
+        varchar apellidos
+        varchar email UK
+        varchar password_hash
+        enum rol
+        boolean activo
+        datetime fecha_creacion
+    }
+
+    ADMIN_COMUNIDADES {
+        int id_usuario PK,FK
+        int id_comunidad PK,FK
+    }
+
+    ZONAS_COMUNES {
+        int id_zona PK
+        int id_comunidad FK
+        varchar nombre
+        text descripcion
+        int aforo_maximo
+        boolean activa
+    }
+
+    RESERVAS {
+        int id_reserva PK
+        int id_zona FK
+        int id_usuario FK
+        int id_vivienda FK
+        date fecha
+        time hora_inicio
+        time hora_fin
+        enum estado
+        datetime fecha_creacion
+    }
+
+    INCIDENCIAS {
+        int id_incidencia PK
+        int id_comunidad FK
+        int id_usuario FK
+        varchar titulo
+        text descripcion
+        varchar ubicacion
+        enum estado
+        text respuesta
+        datetime fecha_creacion
+        datetime fecha_actualizacion
+    }
+
+    ANUNCIOS {
+        int id_anuncio PK
+        int id_comunidad FK
+        int id_autor FK
+        varchar titulo
+        text contenido
+        enum visibilidad
+        datetime fecha_publicacion
+    }
+
+    REUNIONES {
+        int id_reunion PK
+        int id_comunidad FK
+        int id_creador FK
+        varchar titulo
+        text orden_del_dia
+        varchar lugar
+        datetime fecha_hora
+        datetime fecha_creacion
+    }
+
+    DOCUMENTOS {
+        int id_documento PK
+        int id_comunidad FK
+        int id_subido_por FK
+        varchar titulo
+        enum categoria
+        varchar ruta_archivo
+        datetime fecha_subida
+    }
+
+    CONTACTOS {
+        int id_contacto PK
+        int id_comunidad FK
+        varchar nombre
+        varchar cargo_servicio
+        varchar telefono
+        varchar email
+        varchar horario
+    }</code></pre>
+<hr />
+<h2 id="34-modelo-relacional">3.4. Modelo relacional</h2>
+<p>A continuación se especifican las tablas relacionales con sus claves primarias (<strong>PK</strong>), claves foráneas (<strong>FK</strong>) y restricciones clave:</p>
+<ol>
+<li><strong><code>comunidades</code></strong></li>
+<li><strong>PK:</strong> <code>id_comunidad</code> (<code>INT AUTO_INCREMENT</code>)</li>
+<li><strong>Atributos:</strong> <code>nombre</code> (<code>VARCHAR(120) NOT NULL</code>), <code>slug</code> (<code>VARCHAR(80) NOT NULL UNIQUE</code>), <code>direccion</code> (<code>VARCHAR(200)</code>), <code>num_portales</code> (<code>INT</code>), <code>num_viviendas</code> (<code>INT</code>), <code>fecha_alta</code> (<code>DATETIME DEFAULT CURRENT_TIMESTAMP</code>).</li>
+<li>
+<p><em>Nota:</em> El campo <code>slug</code> permite el acceso directo por enlace a cada comunidad (por ejemplo, <code>/comunidad/mirasol</code>).</p>
+</li>
+<li>
+<p><strong><code>viviendas</code></strong></p>
+</li>
+<li><strong>PK:</strong> <code>id_vivienda</code> (<code>INT AUTO_INCREMENT</code>)</li>
+<li><strong>FK:</strong> <code>id_comunidad</code> -&gt; <code>comunidades(id_comunidad)</code> (<code>ON DELETE CASCADE</code>)</li>
+<li><strong>Atributos:</strong> <code>portal</code> (<code>VARCHAR(20) NOT NULL</code>), <code>piso_puerta</code> (<code>VARCHAR(20) NOT NULL</code>), <code>num_personas</code> (<code>INT NOT NULL DEFAULT 1</code>).</li>
+<li>
+<p><strong>Restricción:</strong> <code>UNIQUE (id_comunidad, portal, piso_puerta)</code>.</p>
+</li>
+<li>
+<p><strong><code>usuarios</code></strong></p>
+</li>
+<li><strong>PK:</strong> <code>id_usuario</code> (<code>INT AUTO_INCREMENT</code>)</li>
+<li><strong>FK:</strong> <code>id_vivienda</code> -&gt; <code>viviendas(id_vivienda)</code> (<code>NULL</code> para administradores externos, <code>ON DELETE SET NULL</code>)</li>
+<li><strong>Atributos:</strong> <code>nombre</code> (<code>VARCHAR(80) NOT NULL</code>), <code>apellidos</code> (<code>VARCHAR(120) NOT NULL</code>), <code>email</code> (<code>VARCHAR(150) NOT NULL UNIQUE</code>), <code>password_hash</code> (<code>VARCHAR(255) NOT NULL</code>), <code>rol</code> (<code>ENUM('vecino','presidente','administrador') NOT NULL</code>), <code>activo</code> (<code>BOOLEAN DEFAULT TRUE</code>), <code>fecha_creacion</code> (<code>DATETIME DEFAULT CURRENT_TIMESTAMP</code>).</li>
+<li>
+<p><em>Regla de negocio:</em> Solo puede existir un usuario activo con <code>rol = 'presidente'</code> por comunidad (validado en backend al transferir la presidencia).</p>
+</li>
+<li>
+<p><strong><code>admin_comunidades</code></strong> <em>(tabla puente N:M para multicomunidad)</em></p>
+</li>
+<li><strong>PK compuesta:</strong> <code>(id_usuario, id_comunidad)</code></li>
+<li>
+<p><strong>FK:</strong> <code>id_usuario</code> -&gt; <code>usuarios(id_usuario)</code> (<code>ON DELETE CASCADE</code>), <code>id_comunidad</code> -&gt; <code>comunidades(id_comunidad)</code> (<code>ON DELETE CASCADE</code>).</p>
+</li>
+<li>
+<p><strong><code>zonas_comunes</code></strong></p>
+</li>
+<li><strong>PK:</strong> <code>id_zona</code> (<code>INT AUTO_INCREMENT</code>)</li>
+<li><strong>FK:</strong> <code>id_comunidad</code> -&gt; <code>comunidades(id_comunidad)</code> (<code>ON DELETE CASCADE</code>)</li>
+<li>
+<p><strong>Atributos:</strong> <code>nombre</code> (<code>VARCHAR(80) NOT NULL</code>, ej. <code>Pista de pádel</code>, <code>Piscina</code>, <code>Sala social</code>), <code>descripcion</code> (<code>TEXT</code>), <code>aforo_maximo</code> (<code>INT</code>), <code>activa</code> (<code>BOOLEAN DEFAULT TRUE</code>).</p>
+</li>
+<li>
+<p><strong><code>reservas</code></strong></p>
+</li>
+<li><strong>PK:</strong> <code>id_reserva</code> (<code>INT AUTO_INCREMENT</code>)</li>
+<li><strong>FK:</strong> <code>id_zona</code> -&gt; <code>zonas_comunes(id_zona)</code>, <code>id_usuario</code> -&gt; <code>usuarios(id_usuario)</code>, <code>id_vivienda</code> -&gt; <code>viviendas(id_vivienda)</code>.</li>
+<li><strong>Atributos:</strong> <code>fecha</code> (<code>DATE NOT NULL</code>), <code>hora_inicio</code> (<code>TIME NOT NULL</code>), <code>hora_fin</code> (<code>TIME NOT NULL</code>), <code>estado</code> (<code>ENUM('confirmada','cancelada') DEFAULT 'confirmada'</code>), <code>fecha_creacion</code> (<code>DATETIME DEFAULT CURRENT_TIMESTAMP</code>).</li>
+<li>
+<p><em>Control de solapamiento:</em> Antes de insertar una reserva confirmada se verifica que no exista otra activa para el mismo <code>id_zona</code> y <code>fecha</code> con intervalo horario solapado (<code>hora_inicio &lt; existente.hora_fin AND hora_fin &gt; existente.hora_inicio</code>).</p>
+</li>
+<li>
+<p><strong><code>incidencias</code></strong></p>
+</li>
+<li><strong>PK:</strong> <code>id_incidencia</code> (<code>INT AUTO_INCREMENT</code>)</li>
+<li><strong>FK:</strong> <code>id_comunidad</code> -&gt; <code>comunidades(id_comunidad)</code>, <code>id_usuario</code> -&gt; <code>usuarios(id_usuario)</code>.</li>
+<li>
+<p><strong>Atributos:</strong> <code>titulo</code> (<code>VARCHAR(150) NOT NULL</code>), <code>descripcion</code> (<code>TEXT NOT NULL</code>), <code>ubicacion</code> (<code>VARCHAR(120)</code>), <code>estado</code> (<code>ENUM('abierta','en_proceso','resuelta') DEFAULT 'abierta'</code>), <code>respuesta</code> (<code>TEXT</code>), <code>fecha_creacion</code> (<code>DATETIME DEFAULT CURRENT_TIMESTAMP</code>), <code>fecha_actualizacion</code> (<code>DATETIME</code>).</p>
+</li>
+<li>
+<p><strong><code>anuncios</code></strong></p>
+</li>
+<li><strong>PK:</strong> <code>id_anuncio</code> (<code>INT AUTO_INCREMENT</code>)</li>
+<li><strong>FK:</strong> <code>id_comunidad</code> -&gt; <code>comunidades(id_comunidad)</code>, <code>id_autor</code> -&gt; <code>usuarios(id_usuario)</code>.</li>
+<li>
+<p><strong>Atributos:</strong> <code>titulo</code> (<code>VARCHAR(150) NOT NULL</code>), <code>contenido</code> (<code>TEXT NOT NULL</code>), <code>visibilidad</code> (<code>ENUM('publico','interno') NOT NULL DEFAULT 'interno'</code>), <code>fecha_publicacion</code> (<code>DATETIME DEFAULT CURRENT_TIMESTAMP</code>).</p>
+</li>
+<li>
+<p><strong><code>reuniones</code></strong></p>
+</li>
+<li><strong>PK:</strong> <code>id_reunion</code> (<code>INT AUTO_INCREMENT</code>)</li>
+<li><strong>FK:</strong> <code>id_comunidad</code> -&gt; <code>comunidades(id_comunidad)</code>, <code>id_creador</code> -&gt; <code>usuarios(id_usuario)</code>.</li>
+<li>
+<p><strong>Atributos:</strong> <code>titulo</code> (<code>VARCHAR(150) NOT NULL</code>), <code>orden_del_dia</code> (<code>TEXT NOT NULL</code>), <code>lugar</code> (<code>VARCHAR(120) NOT NULL</code>), <code>fecha_hora</code> (<code>DATETIME NOT NULL</code>), <code>fecha_creacion</code> (<code>DATETIME DEFAULT CURRENT_TIMESTAMP</code>).</p>
+</li>
+<li>
+<p><strong><code>documentos</code></strong></p>
+<ul>
+<li><strong>PK:</strong> <code>id_documento</code> (<code>INT AUTO_INCREMENT</code>)</li>
+<li><strong>FK:</strong> <code>id_comunidad</code> -&gt; <code>comunidades(id_comunidad)</code>, <code>id_subido_por</code> -&gt; <code>usuarios(id_usuario)</code>.</li>
+<li><strong>Atributos:</strong> <code>titulo</code> (<code>VARCHAR(150) NOT NULL</code>), <code>categoria</code> (<code>ENUM('acta','factura','presupuesto','normativa') NOT NULL</code>), <code>ruta_archivo</code> (<code>VARCHAR(255) NOT NULL</code>), <code>fecha_subida</code> (<code>DATETIME DEFAULT CURRENT_TIMESTAMP</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong><code>contactos</code></strong></p>
+<ul>
+<li><strong>PK:</strong> <code>id_contacto</code> (<code>INT AUTO_INCREMENT</code>)</li>
+<li><strong>FK:</strong> <code>id_comunidad</code> -&gt; <code>comunidades(id_comunidad)</code>.</li>
+<li><strong>Atributos:</strong> <code>nombre</code> (<code>VARCHAR(120) NOT NULL</code>), <code>cargo_servicio</code> (<code>VARCHAR(100) NOT NULL</code>), <code>telefono</code> (<code>VARCHAR(30)</code>), <code>email</code> (<code>VARCHAR(150)</code>), <code>horario</code> (<code>VARCHAR(100)</code>).</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="35-organizacion-del-desarrollo-colaborativo">3.5. Organización del desarrollo colaborativo</h2>
+<h3 id="estructura-del-repositorio-github">Estructura del repositorio GitHub</h3>
+<p>El repositorio conjunto <code>Alejandro-code23/Proyecto-Intermodular-Asir</code> sigue una estructura modular para separar documentación, código fuente, scripts de sistemas y anexos:</p>
+<div class="highlight"><pre><span></span><code>Proyecto-Intermodular-Asir/
+├── .github/workflows/deploy.yml   # Publicación automática de MkDocs en GitHub Pages
+├── docs/                          # Memoria técnica en Markdown (MkDocs Material)
+├── src/                           # Código fuente de la aplicación y configs Docker
+│   ├── frontend/                  # HTML5, CSS3 y nginx.conf (mv1)
+│   ├── backend/                   # Endpoints PHP + utilidades Python (mv2)
+│   └── database/                  # Scripts SQL y docker-compose de MySQL (mv3)
+├── scripts/                       # Scripts de automatización, backups y despliegue
+├── anexos/                        # Diagramas exportados, capturas de red y pruebas
+└── mkdocs.yml                     # Configuración de navegación y tema de MkDocs
+</code></pre></div>
+<h3 id="trazabilidad-individual-y-flujo-en-github">Trazabilidad individual y flujo en GitHub</h3>
+<ul>
+<li><strong>Colaboración con cuentas individuales:</strong> El propietario del repositorio (<code>Alejandro-code23</code> / Alejandro Alcover) y el colaborador (<code>Alejandro Romero &lt;jandry18@gmail.com&gt;</code>) suben sus aportaciones con su propia cuenta de Git configurada localmente, permitiendo a la tutora verificar la autoría individual de cada commit en el historial del repositorio.</li>
+<li><strong>Convención de ramas y commits:</strong></li>
+<li>La rama <code>main</code> mantiene la versión integrada y dispara automáticamente el despliegue de MkDocs en GitHub Pages.</li>
+<li>Para funcionalidades nuevas se trabaja en ramas descriptivas (por ejemplo <code>feature/auth-multicomunidad</code>, <code>feature/frontend-reservas</code>) o commits atómicos con mensajes claros (<code>docs:</code>, <code>feat:</code>, <code>fix:</code>, <code>chore:</code>).</li>
+<li>Antes de subir cambios a <code>main</code>, se ejecuta <code>git pull --rebase</code> o fusión revisada para evitar conflictos.</li>
+</ul>
+<h3 id="reparto-de-responsabilidades-entre-integrantes">Reparto de responsabilidades entre integrantes</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Integrante</th>
+<th style="text-align: left;">Responsabilidades en Tarea 3 (Análisis y Diseño)</th>
+<th style="text-align: left;">Responsabilidades en Desarrollo posterior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Alejandro Romero</strong> (<code>jandry18@gmail.com</code>)</td>
+<td style="text-align: left;">Selección de tecnologías, diagrama de arquitectura en 3 MVs, diseño de red (doble NIC + proxy inverso + HTTPS), modelo E-R y modelo relacional.</td>
+<td style="text-align: left;">Infraestructura Docker en <code>mv1</code>/<code>mv2</code>/<code>mv3</code>, configuración de Nginx/HTTPS, base de datos MySQL y scripts Python de backup, autenticación/roles y soporte multicomunidad en backend.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Alejandro Alcover</strong> (<code>Alejandro-code23</code>)</td>
+<td style="text-align: left;">Revisión de requisitos, perfiles y alcance, casos de uso, estructura base de MkDocs, organización colaborativa y planificación en Trello.</td>
+<td style="text-align: left;">Maquetación HTML5/CSS3 del frontend, módulos funcionales (reservas, incidencias, tablón, reuniones, documentos PDF, contactos), scripts y configuraciones en <code>src/</code> y <code>scripts/</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gestion-compartida-de-cambios-en-la-base-de-datos">Gestión compartida de cambios en la base de datos</h3>
+<p>Para evitar desincronizaciones en MySQL entre entornos e integrantes:</p>
+<ol>
+<li>Todo cambio de esquema se guarda como archivo SQL versionado y numerado dentro de <code>src/database/migrations/</code> (por ejemplo <code>001_init_schema.sql</code>, <code>002_seed_mirasol.sql</code>, <code>003_add_reservas_idx.sql</code>).</li>
+<li>Nunca se modifican tablas manualmente en <code>mv3</code> sin reflejarlo en el repositorio mediante el script SQL correspondiente.</li>
+<li>Un script Python de inicialización/migración en <code>scripts/</code> permite aplicar el esquema y datos de prueba de forma reproducible en <code>mv3</code>.</li>
+</ol>
+<h3 id="configuracion-de-entornos-individuales">Configuración de entornos individuales</h3>
+<p>Cada integrante trabaja desde su puesto <strong>Windows</strong> con el repositorio clonado localmente y su asistente de desarrollo:</p>
+<ul>
+<li><strong>Alejandro Romero:</strong> Antigravity + Git configurado como <code>Alejandro Romero &lt;jandry18@gmail.com&gt;</code> + acceso SSH por red de gestión (<code>192.168.182.x</code>) a <code>mv1</code>, <code>mv2</code> y <code>mv3</code>.</li>
+<li><strong>Alejandro Alcover:</strong> Claude + VS Code + Git configurado con su usuario <code>Alejandro-code23</code> para subir configuraciones, frontend, módulos funcionales y scripts a <code>src/</code> y <code>scripts/</code>.</li>
+</ul>
+<h3 id="integracion-y-comprobacion-de-funcionalidades">Integración y comprobación de funcionalidades</h3>
+<ol>
+<li>Verificación local de sintaxis y coherencia entre el frontend HTML/CSS, las consultas SQL y los endpoints PHP/Python.</li>
+<li>Despliegue en el entorno integrado de las tres MVs (<code>mv1</code> -&gt; <code>mv2</code> -&gt; <code>mv3</code>) tras completar la fase de diseño.</li>
+<li>Pruebas funcionales por rol (<code>externo</code>, <code>vecino</code>, <code>presidente</code>, <code>administrador</code>) verificando aislamiento de red, bloqueo de rutas sin sesión, prevención de solapamiento en reservas y descarga de PDFs.</li>
+</ol>
+<hr />
+<h2 id="36-planificacion-inicial-del-desarrollo-trello">3.6. Planificación inicial del desarrollo (Trello)</h2>
+<p>Toda la planificación de la <strong>Tarea 3</strong> y de las primeras fases de implementación queda centralizada en el tablero colaborativo de Trello:</p>
+<ul>
+<li><strong>Enlace al tablero:</strong> <a href="https://trello.com/b/Y8aJuS0o">Comunidad de vecinos (Trello)</a></li>
+</ul>
+<h3 id="hitos-principales-del-proyecto-plazo-de-3-meses-diciembre-2026-marzo-2027">Hitos principales del proyecto (plazo de 3 meses: diciembre 2026 – marzo 2027)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Hito</th>
+<th style="text-align: left;">Objetivo</th>
+<th style="text-align: left;">Ventana prevista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Hito 1 — Entrega Tarea 3</strong></td>
+<td style="text-align: left;">Análisis funcional, requisitos, diseño técnico, modelo de datos, arquitectura, organización y Trello publicados en MkDocs.</td>
+<td style="text-align: left;"><strong>11/12/2026 – 20/12/2026</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hito 2 — Base de datos, Backend y Frontend público</strong></td>
+<td style="text-align: left;">Esquema MySQL + backups en <code>mv3</code>, stack PHP/Python en <code>mv2</code>, proxy inverso HTTPS en <code>mv1</code> y maquetación pública HTML/CSS operativa.</td>
+<td style="text-align: left;"><strong>21/12/2026 – 12/02/2027</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hito 3 — Módulos completos, integración y entrega final</strong></td>
+<td style="text-align: left;">Autenticación RBAC, multicomunidad, tablón, reservas, incidencias, reuniones, PDFs, pruebas integrales entre las 3 MVs y documentación final.</td>
+<td style="text-align: left;"><strong>13/02/2027 – 11/03/2027</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="actividades-planificadas-para-el-tablero-trello">Actividades planificadas para el tablero Trello</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Tarea</th>
+<th style="text-align: left;">Responsable</th>
+<th style="text-align: center;">Prioridad</th>
+<th style="text-align: center;">Fecha prevista</th>
+<th style="text-align: left;">Dependencias</th>
+<th style="text-align: left;">Criterio de terminado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>T3-01</strong></td>
+<td style="text-align: left;">Configurar acceso colaborador en GitHub y estructura de MkDocs</td>
+<td style="text-align: left;">Alejandro Alcover</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">11/12/2026</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Colaborador añadido; <code>mkdocs.yml</code> y workflow <code>deploy.yml</code> activos en <code>main</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>T3-02</strong></td>
+<td style="text-align: left;">Definir requisitos, perfiles, MVP y fuera de alcance (<code>01_introduccion.md</code>)</td>
+<td style="text-align: left;">Alejandro Alcover / Alejandro Romero</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">14/12/2026</td>
+<td style="text-align: left;">T3-01</td>
+<td style="text-align: left;">Apartados 1.5–1.7 publicados en MkDocs sin inconsistencias.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>T3-03</strong></td>
+<td style="text-align: left;">Documentar selección tecnológica, arquitectura 3 MVs y viabilidad (<code>02_marco_tecnologico.md</code>)</td>
+<td style="text-align: left;">Alejandro Romero</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">16/12/2026</td>
+<td style="text-align: left;">T3-02</td>
+<td style="text-align: left;">Diagrama Mermaid y tabla de red revisados y visibles en GitHub Pages.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>T3-04</strong></td>
+<td style="text-align: left;">Elaborar casos de uso, diagrama E-R y modelo relacional (<code>03_desarrollo.md</code>)</td>
+<td style="text-align: left;">Alejandro Romero</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">18/12/2026</td>
+<td style="text-align: left;">T3-02</td>
+<td style="text-align: left;">Las 11 tablas con PK/FK cubren todos los requisitos funcionales.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>T3-05</strong></td>
+<td style="text-align: left;">Documentar organización colaborativa, Trello e hitos y revisar entrega</td>
+<td style="text-align: left;">Alejandro Alcover / Alejandro Romero</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">20/12/2026</td>
+<td style="text-align: left;">T3-03, T3-04</td>
+<td style="text-align: left;">Tarjetas creadas en Trello, enlaces verificados y MkDocs actualizado.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DEV-01</strong></td>
+<td style="text-align: left;">Preparar scripts SQL iniciales (<code>001_init_schema.sql</code>, <code>002_seed_mirasol.sql</code>)</td>
+<td style="text-align: left;">Alejandro Romero</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">10/01/2027</td>
+<td style="text-align: left;">T3-04</td>
+<td style="text-align: left;">Scripts ejecutados sin errores en MySQL 8.0 (<code>mv3</code>) con datos semilla.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DEV-02</strong></td>
+<td style="text-align: left;">Configurar stack PHP/Python en <code>mv2</code> y conexión PDO a <code>mv3</code></td>
+<td style="text-align: left;">Alejandro Romero</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">25/01/2027</td>
+<td style="text-align: left;">DEV-01</td>
+<td style="text-align: left;">Contenedor en <code>mv2</code> responde en <code>192.168.100.20</code> y consulta <code>appdb</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DEV-03</strong></td>
+<td style="text-align: left;">Configurar proxy inverso HTTPS en <code>mv1</code> y script Python de backup en <code>mv3</code></td>
+<td style="text-align: left;">Alejandro Romero</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">05/02/2027</td>
+<td style="text-align: left;">DEV-02</td>
+<td style="text-align: left;">Acceso HTTPS por <code>ens33</code> redirige a <code>mv2</code>; backup <code>.sql</code> generado en <code>mv3</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DEV-04</strong></td>
+<td style="text-align: left;">Crear maquetación base HTML5/CSS3 responsive y acceso público por comunidad</td>
+<td style="text-align: left;">Alejandro Alcover</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">10/02/2027</td>
+<td style="text-align: left;">T3-02</td>
+<td style="text-align: left;">Plantilla móvil/escritorio en <code>src/frontend/</code> mostrando anuncios públicos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DEV-05</strong></td>
+<td style="text-align: left;">Implementar autenticación (login/logout), roles y gestión multicomunidad</td>
+<td style="text-align: left;">Alejandro Romero</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">22/02/2027</td>
+<td style="text-align: left;">DEV-02, DEV-04</td>
+<td style="text-align: left;">Login seguro con hash, RBAC operativo y traspaso de presidente solo por admin.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DEV-06</strong></td>
+<td style="text-align: left;">Implementar módulos de tablón, reuniones, contactos y documentos PDF</td>
+<td style="text-align: left;">Alejandro Alcover</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">01/03/2027</td>
+<td style="text-align: left;">DEV-04, DEV-05</td>
+<td style="text-align: left;">Altas/consultas funcionales y descarga de PDF operativa por comunidad.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DEV-07</strong></td>
+<td style="text-align: left;">Implementar reservas de zonas comunes y partes de incidencias</td>
+<td style="text-align: left;">Alejandro Alcover</td>
+<td style="text-align: center;">Media</td>
+<td style="text-align: center;">06/03/2027</td>
+<td style="text-align: left;">DEV-05</td>
+<td style="text-align: left;">Bloqueo de solapamientos en reservas y cambio de estado de incidencias.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DEV-08</strong></td>
+<td style="text-align: left;">Pruebas integrales de sistema y seguridad entre las 3 MVs</td>
+<td style="text-align: left;">Ambos</td>
+<td style="text-align: center;">Alta</td>
+<td style="text-align: center;">11/03/2027</td>
+<td style="text-align: left;">DEV-03, DEV-06, DEV-07</td>
+<td style="text-align: left;">Checklist de pruebas por rol superado y documentación final publicada.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
